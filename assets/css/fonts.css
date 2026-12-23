@@ -1,0 +1,20 @@
+﻿/* 
+ * Local brand font (optional).
+ * Place the licensed Bahij TheSansArabic-Bold file at:
+ *   assets/fonts/BahijTheSansArabic-Bold.woff2
+ * If the file is not present, the site falls back to Noto Naskh Arabic.
+ */
+@font-face {
+  font-family: 'Bahij TheSansArabic';
+  src: url('../fonts/BahijTheSansArabic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bahij TheSansArabic';
+  src: url('../fonts/BahijTheSansArabic-Bold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

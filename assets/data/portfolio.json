@@ -1,0 +1,52 @@
+﻿{
+  "items": [
+    {
+      "id": "p1",
+      "title": "همس الحرير",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "بطاقة نسائية بخطوط ناعمة ولمسة ورقية دافئة.",
+      "image": "https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=900&auto=format&fit=crop"
+    },
+    {
+      "id": "p2",
+      "title": "ختم الوقار",
+      "category": "men",
+      "categoryLabel": "كروت رجالية",
+      "description": "تصميم رجالي حادّ التفاصيل بختم وشريط مخملي.",
+      "image": "https://images.unsplash.com/photo-1617727553252-65863c156eb0?q=80&w=900&auto=format&fit=crop"
+    },
+    {
+      "id": "p3",
+      "title": "موعدٌ رقمي",
+      "category": "digital",
+      "categoryLabel": "دعوات إلكترونية",
+      "description": "دعوة إلكترونية تفاعلية مع رمز QR لموقع المناسبة.",
+      "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=900&auto=format&fit=crop"
+    },
+    {
+      "id": "p4",
+      "title": "حكاية متكاملة",
+      "category": "identity",
+      "categoryLabel": "هويات وتفاصيل",
+      "description": "هوية بصرية للمناسبة تنسق كل قطعة من الورق.",
+      "image": "https://images.unsplash.com/photo-1629196914375-f7e48f477b6d?q=80&w=900&auto=format&fit=crop"
+    },
+    {
+      "id": "p5",
+      "title": "لمسة شامبين",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "تكوين أنثوي رقيق بلمسات لونية هادئة.",
+      "image": "https://images.unsplash.com/photo-1595853035070-59a39fe84de3?q=80&w=900&auto=format&fit=crop"
+    },
+    {
+      "id": "p6",
+      "title": "تفاصيل الطاولة",
+      "category": "identity",
+      "categoryLabel": "هويات وتفاصيل",
+      "description": "قطع قرطاسية منسقة تكمل مشهد المناسبة.",
+      "image": "https://images.unsplash.com/photo-1478146059778-26028b07395a?q=80&w=900&auto=format&fit=crop"
+    }
+  ]
+}

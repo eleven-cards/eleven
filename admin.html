@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ELÉVEN | لوحة الأعمال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a class="brand" href="index.html" aria-label="العودة للموقع">
+        <span class="brand-mark" aria-hidden="true">XI</span>
+        <span class="brand-name">ELÉVEN</span>
+      </a>
+      <div class="admin-topbar-meta">
+        <span class="admin-badge">لوحة إدارة الأعمال</span>
+        <a class="admin-link" href="index.html">عرض الموقع</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-wrap">
+      <div class="admin-intro">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>خاص بالإدارة</span></p>
+        <h1 class="admin-title">إدارة أعمال <span class="title-muted">ELÉVEN</span></h1>
+        <p class="admin-lead">من هنا يمكنك إضافة صور أعمال المعرض أو حذفها وتصدير الملف لتحديث الموقع. هذه اللوحة محلية (تعمل على جهازك) وليست صفحة عامة للزبائن.</p>
+      </div>
+
+      <div class="admin-grid">
+        <section class="admin-card" aria-labelledby="add-work-title">
+          <div class="admin-card-head">
+            <p class="admin-card-kicker" dir="ltr">01</p>
+            <h2 class="admin-card-title" id="add-work-title">إضافة عمل جديد</h2>
+          </div>
+
+          <form id="work-form" class="admin-form">
+            <label class="field">
+              <span class="field-label">عنوان العمل</span>
+              <input class="field-input" type="text" name="title" id="work-title" required placeholder="مثال: همس الحرير">
+            </label>
+
+            <label class="field">
+              <span class="field-label">التصنيف</span>
+              <select class="field-input" name="category" id="work-category" required>
+                <option value="digital">دعوات إلكترونية</option>
+                <option value="men">كروت رجالية</option>
+                <option value="women">كروت نسائية</option>
+                <option value="identity">هويات وتفاصيل</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">وصف قصير</span>
+              <textarea class="field-input field-textarea" name="description" id="work-desc" rows="3" required placeholder="سطر يصف العمل بإيجاز"></textarea>
+            </label>
+
+            <label class="field">
+              <span class="field-label">صورة العمل</span>
+              <input class="field-input field-file" type="file" name="image" id="work-image" accept="image/*">
+              <span class="field-hint">اختر صورة من جهازك. سيتم حفظها داخل المتصفح (محلياً) للمعاينة والتصدير.</span>
+            </label>
+
+            <div class="image-preview" id="image-preview" aria-live="polite">
+              <span class="image-preview-empty">لم يتم اختيار صورة بعد</span>
+            </div>
+
+            <label class="field">
+              <span class="field-label">أو رابط صورة (اختياري)</span>
+              <input class="field-input" type="url" name="imageUrl" id="work-image-url" placeholder="https://...">
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary"><span>إضافة إلى المعرض</span></button>
+              <button type="button" class="btn-ghost" id="reset-form">مسح الحقول</button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="admin-card" aria-labelledby="manage-work-title">
+          <div class="admin-card-head admin-card-head--row">
+            <div>
+              <p class="admin-card-kicker" dir="ltr">02</p>
+              <h2 class="admin-card-title" id="manage-work-title">الأعمال الحالية</h2>
+            </div>
+            <div class="admin-card-actions">
+              <button type="button" class="admin-btn" id="export-json">تصدير portfolio.json</button>
+              <label class="admin-btn admin-btn--ghost">
+                <span>استيراد JSON</span>
+                <input type="file" id="import-json" accept="application/json" hidden>
+              </label>
+            </div>
+          </div>
+          <p class="admin-note">للنشر على الموقع الثابت: بعد الإضافة اضغط «تصدير portfolio.json» ثم استبدل ملف <code>assets/data/portfolio.json</code> بالملف المُصدَّر، وضع صور الأعمال داخل <code>assets/images/portfolio/</code>.</p>
+
+          <div class="admin-list" id="admin-list" aria-live="polite">
+            <!-- rendered by JS -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
