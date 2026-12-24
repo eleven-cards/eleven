@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "pmy1a7bphctswa",
+      "title": "اختبار النشر التلقائي",
+      "category": "digital",
+      "categoryLabel": "دعوات إلكترونية",
+      "description": "تحقق من الربط التلقائي بـ GitHub Pages",
+      "image": "assets/images/portfolio/pmy1a7bphctswa.png"
+    },
+    {
       "id": "p1",
       "title": "همس الحرير",
       "category": "women",
