@@ -49,6 +49,9 @@
 
 .admin-note { font-size: 13px; line-height: 1.9; color: #5c5752; margin-bottom: 22px; background: #F2EEEA; padding: 14px 16px; border-right: 2px solid var(--burgundy); }
 .admin-note code { font-family: ui-monospace, 'SFMono-Regular', monospace; font-size: 11px; direction: ltr; display: inline-block; }
+.admin-sync-card { margin-top: 28px; }
+.sync-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: end; }
+.sync-form .form-actions, .sync-form > .form-status { grid-column: 1 / -1; }
 
 /* Form */
 .admin-form { display: flex; flex-direction: column; gap: 18px; }
