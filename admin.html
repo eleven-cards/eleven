@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/images/favicon.ico" sizes="any">
   <title>ELÉVEN | لوحة الأعمال</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,13 +101,42 @@
               </label>
             </div>
           </div>
-          <p class="admin-note">للنشر على الموقع الثابت: بعد الإضافة اضغط «تصدير portfolio.json» ثم استبدل ملف <code>assets/data/portfolio.json</code> بالملف المُصدَّر، وضع صور الأعمال داخل <code>assets/images/portfolio/</code>.</p>
+          <p class="admin-note">عند ربط اللوحة بـ GitHub، تُحدَّث أعمال الموقع تلقائيًا فور الإضافة أو الحذف (ملف <code>assets/data/portfolio.json</code> وصور الأعمال داخل <code>assets/images/portfolio/</code>) دون الحاجة للتصدير اليدوي. وإن لم يتم الربط بعد، يمكنك استخدام «تصدير portfolio.json» يدويًا.</p>
 
           <div class="admin-list" id="admin-list" aria-live="polite">
             <!-- rendered by JS -->
           </div>
         </section>
       </div>
+
+      <section class="admin-card admin-sync-card" aria-labelledby="github-sync-title">
+        <div class="admin-card-head">
+          <p class="admin-card-kicker" dir="ltr">03</p>
+          <h2 class="admin-card-title" id="github-sync-title">الربط التلقائي بـ GitHub Pages</h2>
+        </div>
+        <p class="admin-note">أدخل رابط المستودع ومفتاح وصول (<em>Fine-grained personal access token</em> بصلاحية <code>Contents: Read and write</code> على هذا المستودع فقط). يُحفظ المفتاح في متصفحك فقط ولا يُرسل إلا إلى <code>api.github.com</code>. بعد الربط، كل إضافة أو حذف تُنشر تلقائيًا على الموقع الحي.</p>
+        <div class="sync-form">
+          <label class="field">
+            <span class="field-label">رابط المستودع أو <span dir="ltr">owner/repo</span></span>
+            <input class="field-input" type="text" id="gh-repo" dir="ltr" placeholder="https://github.com/username/repo">
+          </label>
+          <label class="field">
+            <span class="field-label">الفرع (<span dir="ltr">Branch</span>)</span>
+            <input class="field-input" type="text" id="gh-branch" dir="ltr" value="main" placeholder="main">
+          </label>
+          <label class="field">
+            <span class="field-label">مفتاح الوصول (<span dir="ltr">Token</span>)</span>
+            <input class="field-input" type="password" id="gh-token" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+            <span class="field-hint">أنشئه من GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens، واختر المستودع مع صلاحية Contents: Read and write.</span>
+          </label>
+          <div class="form-actions">
+            <button type="button" class="admin-btn" id="gh-save">حفظ واختبار الربط</button>
+            <button type="button" class="admin-btn admin-btn--ghost" id="gh-disconnect">فصل الربط</button>
+            <button type="button" class="admin-btn admin-btn--ghost" id="gh-push">مزامنة الآن</button>
+          </div>
+          <p class="form-status" id="sync-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
     </div>
   </main>
 
