@@ -28,21 +28,21 @@
   };
 
   async function loadPortfolio() {
-    // Prefer localStorage (admin edits)
-    try {
-      const raw = localStorage.getItem(PORTFOLIO_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed.map(normalizePortfolioItem);
-      }
-    } catch {}
-    // Fallback to JSON file
+    // Published portfolio.json is the source of truth (auto-updated by admin.html -> GitHub)
     try {
       const res = await fetch(DEFAULT_PORTFOLIO, { cache: 'no-store' });
       if (!res.ok) throw new Error();
       const data = await res.json();
       const arr = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
       if (arr.length) return arr.map(normalizePortfolioItem);
+    } catch {}
+    // Offline fallback: local admin edits saved in this browser
+    try {
+      const raw = localStorage.getItem(PORTFOLIO_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed.map(normalizePortfolioItem);
+      }
     } catch {}
     return null; // keep hardcoded HTML
   }
@@ -76,12 +76,7 @@
   }
 
   /* ---------- Reviews ---------- */
-  const defaultReviews = [
-    { id: 'r1', name: 'نورة', rating: 5, text: 'الدعوة طلعت أجمل مما توقعت، والتنسيق مع ثيم القاعة كان دقيق جدًا. شكرًا إليفن.', date: '2026-05-12' },
-    { id: 'r2', name: 'أبو فيصل', rating: 5, text: 'كروت رجالية فخمة وتعامل راقٍ وسرعة في التنفيذ. أنصح فيهم.', date: '2026-06-03' },
-    { id: 'r3', name: 'ريم', rating: 5, text: 'الهوية كانت متكاملة وكل التفاصيل متناسقة. حسّيت فعلاً بفرق الاهتمام.', date: '2026-06-20' }
-  ];
-
+  // No fabricated testimonials: start empty until real customers submit reviews.
   function loadReviews() {
     try {
       const raw = localStorage.getItem(REVIEWS_KEY);
@@ -90,8 +85,8 @@
         if (Array.isArray(parsed)) return parsed;
       }
     } catch {}
-    localStorage.setItem(REVIEWS_KEY, JSON.stringify(defaultReviews));
-    return defaultReviews.slice();
+    localStorage.setItem(REVIEWS_KEY, JSON.stringify([]));
+    return [];
   }
 
   function saveReviews(reviews) {
@@ -120,10 +115,16 @@
 
     const reviews = loadReviews();
     if (avgEl && avgStarsEl && countEl) {
-      const avg = reviews.length ? (reviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) / reviews.length) : 5;
-      avgEl.textContent = avg.toFixed(1);
-      avgStarsEl.textContent = stars(avg);
-      countEl.textContent = reviews.length ? ('بناءً على ' + reviews.length + ' ' + (reviews.length === 1 ? 'تجربة' : (reviews.length === 2 ? 'تجربتين' : (reviews.length <= 10 ? 'تجارب' : 'تجربة')))) : 'بناءً على تجارب عملائنا';
+      if (reviews.length) {
+        const avg = reviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) / reviews.length;
+        avgEl.textContent = avg.toFixed(1);
+        avgStarsEl.textContent = stars(avg);
+        countEl.textContent = 'بناءً على ' + reviews.length + ' ' + (reviews.length === 1 ? 'تجربة' : (reviews.length === 2 ? 'تجربتين' : (reviews.length <= 10 ? 'تجارب' : 'تجربة')));
+      } else {
+        avgEl.textContent = '—';
+        avgStarsEl.textContent = '☆☆☆☆☆';
+        countEl.textContent = 'لا توجد تقييمات بعد — شاركنا تجربتك';
+      }
     }
 
     if (!reviews.length) {
