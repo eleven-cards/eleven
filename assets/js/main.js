@@ -87,9 +87,9 @@
   /* Portfolio filter (supports dynamic re-render) */
   function bindPortfolioFilter() {
     const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
-    const items = Array.from(document.querySelectorAll('.portfolio-item[data-category]'));
     const applyFilter = (filter) => {
-      items.forEach((item) => {
+      // Query live: site-data.js re-renders the grid after this first bind.
+      document.querySelectorAll('.portfolio-item[data-category]').forEach((item) => {
         const cat = item.getAttribute('data-category');
         const match = filter === 'all' || cat === filter;
         item.classList.toggle('is-hidden', !match);
@@ -112,9 +112,17 @@
   bindPortfolioFilter();
   window.bindPortfolioFilter = bindPortfolioFilter;
 
-  /* Reveal on scroll */
+  /* Reveal on scroll (with gentle stagger among siblings) */
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  revealEls.forEach((el) => {
+    const siblings = el.parentElement
+      ? Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'))
+      : [];
+    const idx = siblings.indexOf(el);
+    if (idx > 0) el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 0.09 + 's');
+  });
 
   if (prefersReduced || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -129,6 +137,42 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     revealEls.forEach((el) => observer.observe(el));
+  }
+
+  /* Active nav link follows the section in view */
+  const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+  if ('IntersectionObserver' in window && navLinks.length) {
+    const byId = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('is-active', a === byId.get(entry.target.id)));
+      });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    byId.forEach((_, id) => {
+      const section = document.getElementById(id);
+      if (section) spy.observe(section);
+    });
+  }
+
+  /* Subtle parallax on marked images */
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  if (!prefersReduced && parallaxEls.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      parallaxEls.forEach((el) => {
+        const rect = el.parentElement.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        const shift = progress * parseFloat(el.dataset.parallax || 0) * rect.height;
+        el.style.transform = 'scale(1.12) translateY(' + shift.toFixed(1) + 'px)';
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   }
 })();
 

@@ -50,7 +50,7 @@
   function renderPortfolio(items) {
     const grid = document.getElementById('portfolio-grid');
     if (!grid || !items || !items.length) return;
-    grid.innerHTML = items.map((it) => `
+    grid.innerHTML = items.map((it, i) => `
       <article class="portfolio-item reveal is-visible" data-category="${esc(it.category)}">
         <figure class="portfolio-figure">
           <div class="portfolio-image-wrap">
@@ -58,6 +58,7 @@
           </div>
           <figcaption class="portfolio-meta">
             <span class="portfolio-category">${esc(it.categoryLabel || categoryLabels[it.category] || '')}</span>
+            <span class="portfolio-index" dir="ltr" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <h3 class="portfolio-title">${esc(it.title)}</h3>
             <p class="portfolio-desc">${esc(it.description)}</p>
           </figcaption>
