@@ -2,51 +2,83 @@
   "items": [
     {
       "id": "p1",
-      "title": "همس الحرير",
+      "title": "دعوة بعلبة دائرية فاخرة",
       "category": "women",
       "categoryLabel": "كروت نسائية",
-      "description": "بطاقة نسائية بخطوط ناعمة ولمسة ورقية دافئة.",
-      "image": "https://images.pexels.com/photos/16272551/pexels-photo-16272551.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "description": "علبة دائرية بلون وردي مطفي مع حرف ذهبي ونقوش نباتية بيضاء.",
+      "image": "assets/images/portfolio/item-01.jpg"
     },
     {
       "id": "p2",
-      "title": "ختم الوقار",
-      "category": "men",
-      "categoryLabel": "كروت رجالية",
-      "description": "تصميم رجالي حادّ التفاصيل بختم وشريط مخملي.",
-      "image": "https://images.pexels.com/photos/17262454/pexels-photo-17262454.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "title": "دعوة بعلبة كريمية وشنطة مطابقة",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "علبة مستطيلة كريمية بخط عربي عنّابي وورد أحمر، مع شنطة هدايا بنفس الهوية.",
+      "image": "assets/images/portfolio/item-02.jpg"
     },
     {
       "id": "p3",
-      "title": "موعدٌ رقمي",
-      "category": "digital",
-      "categoryLabel": "دعوات إلكترونية",
-      "description": "دعوة إلكترونية تفاعلية مع رمز QR لموقع المناسبة.",
-      "image": "https://images.pexels.com/photos/36028892/pexels-photo-36028892.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "title": "كرت لافندر بنقوش نباتية",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "كرت بوابتين بلون لافندر هادئ وختم دائري، مع شنطة مطابقة.",
+      "image": "assets/images/portfolio/item-03.jpg"
     },
     {
       "id": "p4",
-      "title": "حكاية متكاملة",
-      "category": "identity",
-      "categoryLabel": "هويات وتفاصيل",
-      "description": "هوية بصرية للمناسبة تنسق كل قطعة من الورق.",
-      "image": "https://images.pexels.com/photos/4545090/pexels-photo-4545090.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "title": "كرت بوابة الحديقة",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "كرت بوابتين على شكل نافذة مقوّسة مزينة بالورود والخضرة.",
+      "image": "assets/images/portfolio/item-04.jpg"
     },
     {
       "id": "p5",
-      "title": "لمسة شامبين",
+      "title": "دعوة ذهبية بعلبة وشنطة",
       "category": "women",
       "categoryLabel": "كروت نسائية",
-      "description": "تكوين أنثوي رقيق بلمسات لونية هادئة.",
-      "image": "https://images.pexels.com/photos/11503480/pexels-photo-11503480.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "description": "علبة وشنطة كريمية بنقوش ذهبية وخط عربي ذهبي.",
+      "image": "assets/images/portfolio/item-05.jpg"
     },
     {
       "id": "p6",
-      "title": "تفاصيل الطاولة",
+      "title": "كرت ثلاثي الطيّات",
       "category": "identity",
       "categoryLabel": "هويات وتفاصيل",
-      "description": "قطع قرطاسية منسقة تكمل مشهد المناسبة.",
-      "image": "https://images.pexels.com/photos/35005577/pexels-photo-35005577.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "description": "دعوة ثلاثية تفتح على نص الدعوة كاملاً مع غلاف مزخرف باللافندر.",
+      "image": "assets/images/portfolio/item-06.jpg"
+    },
+    {
+      "id": "p7",
+      "title": "كرت وردي بنقوش مائية",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "كرت بوابتين وردي بتدرجات مائية وحزام بخط عربي، مع شنطة بنفس التصميم.",
+      "image": "assets/images/portfolio/item-07.jpg"
+    },
+    {
+      "id": "p8",
+      "title": "كرت أبيض بخط عربي أسود",
+      "category": "men",
+      "categoryLabel": "كروت رجالية",
+      "description": "تصميم أبيض نظيف بخط عربي أسود أنيق مع شنطة مطابقة.",
+      "image": "assets/images/portfolio/item-08.jpg"
+    },
+    {
+      "id": "p9",
+      "title": "دعوة على شكل وردة",
+      "category": "women",
+      "categoryLabel": "كروت نسائية",
+      "description": "كرت وردي مقصوص على شكل وردة مع ظرف أخضر زمردي وختم وردي.",
+      "image": "assets/images/portfolio/item-09.jpg"
+    },
+    {
+      "id": "p10",
+      "title": "دعوة أكريليك شفافة",
+      "category": "identity",
+      "categoryLabel": "هويات وتفاصيل",
+      "description": "دعوة أكريليك شفافة بحروف ذهبية وكريمية، خيار عصري فاخر.",
+      "image": "assets/images/portfolio/item-10.jpg"
     }
   ]
 }
