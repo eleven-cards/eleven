@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /eleven/
+Disallow: /eleven/admin.html
+
+Sitemap: https://eleven-cards.github.io/eleven/sitemap.xml
