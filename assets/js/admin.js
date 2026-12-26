@@ -440,12 +440,17 @@
 
   (async () => {
     applySyncConfig();
-    const local = loadLocal();
-    if (local && local.length) {
-      items = local.map(normalizeItem);
+    const local = (loadLocal() || []).map(normalizeItem);
+    const published = await loadDefaults();
+    if (published.length) {
+      // Published portfolio.json is the source of truth; keep only
+      // local additions that were never published (unknown ids).
+      const publishedIds = new Set(published.map((it) => it.id));
+      const localOnly = local.filter((it) => !publishedIds.has(it.id));
+      items = [...published, ...localOnly];
+      saveLocal();
     } else {
-      items = await loadDefaults();
-      if (items.length) saveLocal();
+      items = local;
     }
     render();
   })();
